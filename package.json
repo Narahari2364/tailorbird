@@ -1,0 +1,11 @@
+{
+  "name": "tailorbird-resume",
+  "private": true,
+  "description": "Resume layout for Tailorbird (formatting only; content comes from JSON).",
+  "scripts": {
+    "resume": "node src/tailorbird/resume_layout.js"
+  },
+  "dependencies": {
+    "docx": "^9.0.0"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "_comment": "Where Tailorbird looks for roles. All are public, read-only sources; see README > Sources.",
+  "enabled": ["simplify", "hiringcafe", "boards"],
+  "per_run_limit": 150,
+  "boards_per_run": 300,
+  "render_per_run": 60,
+  "simplify_data_url": "https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json"
+}

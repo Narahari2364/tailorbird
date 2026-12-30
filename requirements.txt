@@ -1,0 +1,10 @@
+pytest>=8.0
+python-dotenv>=1.0
+# Rendering JavaScript-only job pages, read-only (after install run: python -m playwright install chromium)
+playwright>=1.66
+pypdf>=5.0
+# Review app (phone)
+fastapi>=0.168
+uvicorn>=0.58
+python-multipart>=0.0.37
+httpx>=0.29   # tests only (FastAPI TestClient)

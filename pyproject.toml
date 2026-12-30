@@ -1,0 +1,19 @@
+[project]
+name = "tailorbird"
+version = "0.1.0"
+description = "Finds internships and co-ops, checks eligibility, and tailors your resume honestly. You apply yourself."
+requires-python = ">=3.11"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tailorbird = ["schema.sql", "resume_layout.js"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

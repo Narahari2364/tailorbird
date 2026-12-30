@@ -1,0 +1,38 @@
+# --- Your personal files: never commit these ---
+.env
+.env.*
+!.env.example
+/secrets/
+/profile/*
+!/profile/*.example.*
+/templates/
+/data/
+/resumes/
+/reports/
+/logs/
+/screenshots/
+/browser_profile/
+*.db
+*.db-*
+*.sqlite*
+*token*.json
+*credentials*.json
+*client_secret*.json
+
+# --- Build and tooling ---
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

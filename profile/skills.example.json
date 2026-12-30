@@ -1,0 +1,9 @@
+{
+  "_note": "Copy to profile/skills.json (git-ignored). can_defend: skills you can talk about in an interview; they may appear in bullets and skills lines. learning: skills you are learning; they appear only on a 'Learning' line. Any other keyword a posting asks for is a 'true gap': it never goes on your resume and is added to reports/learn_queue.md.",
+  "can_defend": ["Python", "SQL", "JavaScript", "React", "Node.js", "PostgreSQL", "Pandas", "NumPy",
+    "scikit-learn", "Docker", "Git", "Linux", "REST APIs", "pytest", "AWS", "Data Structures", "Algorithms",
+    "Object-Oriented Design", "Debugging"],
+  "learning": ["Kubernetes", "PyTorch", "Kafka", "Terraform"],
+  "_optional_skill_groups": "Add \"skill_groups\": [[\"Languages\", [\"Python\", \"SQL\"]], [\"Web\", [\"React\"]]] to choose your own skills-line labels.",
+  "_optional_concepts_line": "Add \"concepts_line\": {\"label\": \"Concepts\", \"items\": [...]} to change the fixed line shown on every resume, or set items to [] to drop it."
+}

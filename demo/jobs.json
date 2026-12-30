@@ -1,0 +1,16 @@
+{
+  "_note": "Made-up sample data for the review app demo (python -m tailorbird.review_app --demo). Every company, person and link here is fictional.",
+  "jobs": [
+    {"company": "Northwind Analytics", "title": "Data Engineering Co-op (Spring 2027)", "source": "boards", "term": "2027 - Spring", "location": "Boston, MA", "posted": -6, "deadline": 12, "match": 94, "keywords": 16, "gaps": ["dbt"], "added": 0},
+    {"company": "Contoso Robotics", "title": "Software Engineer Intern, Platform", "source": "simplify", "term": "2027 - Spring", "location": "Pittsburgh, PA", "posted": -3, "deadline": null, "match": 100, "keywords": 12, "gaps": [], "added": 0},
+    {"company": "Fabrikam Health", "title": "Machine Learning Intern", "source": "hiringcafe", "term": "2027 - Summer", "location": "Remote (US)", "posted": -9, "deadline": 20, "match": 88, "keywords": 14, "gaps": ["Spark"], "added": 0, "review": "Sponsorship mentioned; check the wording: \"sponsor\""},
+    {"company": "Tailspin Labs", "title": "Full Stack Developer Co-op", "source": "boards", "term": "2027 - Spring", "location": "Austin, TX", "posted": -2, "deadline": 5, "match": 92, "keywords": 11, "gaps": ["GraphQL"], "added": 0},
+    {"company": "Woodgrove Financial", "title": "Data Analyst Intern", "source": "simplify", "term": "2027 - Summer", "location": "New York, NY", "posted": -12, "deadline": null, "match": 86, "keywords": 9, "gaps": ["Tableau", "Looker"], "added": -1},
+    {"company": "Adatum Systems", "title": "Backend Engineering Intern", "source": "boards", "term": "2027 - Summer", "location": "Seattle, WA", "posted": -15, "deadline": 30, "match": 90, "keywords": 13, "gaps": ["Go"], "added": -1},
+    {"company": "Litware Media", "title": "AI Engineer Intern", "source": "manual", "term": "2027 - Summer", "location": "San Francisco, CA", "posted": null, "deadline": null, "match": 83, "keywords": 10, "gaps": ["LangChain", "Vector Databases"], "added": -1},
+    {"company": "Proseware Energy", "title": "Analytics Engineering Intern", "source": "hiringcafe", "term": "2027 - Summer", "location": "Denver, CO", "posted": -20, "deadline": null, "match": 76, "keywords": 8, "gaps": ["dbt", "Snowflake"], "added": 0, "tier": "good"},
+    {"company": "Blue Yonder Airlines", "title": "Software Development Co-op", "source": "boards", "term": "2027 - Spring", "location": "Chicago, IL", "posted": -25, "deadline": null, "match": 95, "keywords": 12, "gaps": [], "added": -3, "applied": -2},
+    {"company": "Wide World Importers", "title": "Data Science Intern", "source": "simplify", "term": "2027 - Summer", "location": "Atlanta, GA", "posted": -30, "deadline": null, "match": 89, "keywords": 11, "gaps": ["R"], "added": -4, "applied": -3},
+    {"company": "Coho Winery Tech", "title": "Platform Engineering Intern", "source": "boards", "term": "2027 - Summer", "location": "Portland, OR", "posted": -28, "deadline": null, "match": 84, "keywords": 9, "gaps": ["Terraform"], "added": -4, "skipped": "Owner: not interested (review app)"}
+  ]
+}

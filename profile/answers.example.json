@@ -1,0 +1,39 @@
+{
+  "_note": "Your standard answers to common application questions, kept in one place so you can copy them while you apply. Tailorbird never fills in or submits forms. Copy this file to profile/answers.json (git-ignored) and replace every FILL_ME.",
+  "personal": {
+    "full_name": "FILL_ME",
+    "email": "FILL_ME",
+    "phone": "FILL_ME",
+    "linkedin_url": "FILL_ME",
+    "github_url": "FILL_ME",
+    "pronouns": "FILL_ME (optional)",
+    "current_city": "FILL_ME",
+    "country": "FILL_ME"
+  },
+  "education": {
+    "school": "FILL_ME",
+    "degree": "FILL_ME",
+    "major": "FILL_ME",
+    "graduation_date": "FILL_ME",
+    "gpa": "FILL_ME"
+  },
+  "work_authorization": {
+    "authorized_to_work_in_us": "FILL_ME",
+    "work_authorization_details": "FILL_ME",
+    "requires_sponsorship_now": "FILL_ME",
+    "requires_sponsorship_future": "FILL_ME"
+  },
+  "logistics": {
+    "willing_to_relocate": "FILL_ME",
+    "earliest_start_date": "FILL_ME",
+    "willing_to_work_onsite": "FILL_ME",
+    "available_terms": "FILL_ME"
+  },
+  "eeo": {
+    "_note": "Optional. Many people choose 'Decline to answer'.",
+    "gender": "Decline to answer",
+    "race_ethnicity": "Decline to answer",
+    "veteran_status": "Decline to answer",
+    "disability_status": "Decline to answer"
+  }
+}

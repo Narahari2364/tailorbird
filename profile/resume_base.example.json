@@ -1,0 +1,35 @@
+{
+  "name": "FIRST LAST",
+  "contact": ["City, ST", "555-555-5555", "you@example.edu", "linkedin.com/in/your-profile", "github.com/your-username"],
+  "summary": "One to three sentences, traced to profile/facts.md.",
+  "education": [
+    {
+      "school": "University Name",
+      "location": "City, ST",
+      "dates": "Expected Month YYYY",
+      "degree": "Degree, Major (GPA: X.X/4.0)",
+      "coursework": "Course, Course, Course"
+    }
+  ],
+  "experience": [
+    {
+      "company": "Company Name",
+      "role": "Job Title (Location)",
+      "dates": "Mon YYYY - Mon YYYY",
+      "bullets": ["STAR bullet from profile/facts.md.", "STAR bullet from profile/facts.md."]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Project Name",
+      "tech": "Tech, Tech, Tech",
+      "bullets": ["STAR bullet from profile/facts.md.", "STAR bullet from profile/facts.md."]
+    }
+  ],
+  "skills": [
+    { "label": "Languages", "value": "Skill, Skill" },
+    { "label": "Development Concepts", "value": "Object-Oriented Design, Design Patterns, Data Structures, Algorithms, RESTful Architecture, Debugging" },
+    { "label": "Learning", "value": "Skill from skills.json learning list" }
+  ],
+  "layout": { "size": 20, "margin": 620, "gap": 0 }
+}

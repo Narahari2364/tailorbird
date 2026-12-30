@@ -1,0 +1,18 @@
+{
+  "_comment": "What you are looking for. Edit this file for your own search; see README > Configuration.",
+  "year": 2027,
+  "terms": [
+    {"season": "spring", "label": "Spring 2027 co-ops"},
+    {"season": "summer", "label": "Summer 2027 internships"}
+  ],
+  "excluded_seasons": ["fall"],
+  "graduation": "2027-12",
+  "skip_rules": ["citizenship", "clearance", "itar", "masters_phd", "veteran_only", "no_sponsorship", "defense_employers"],
+  "work_authorization_note": "Requires US work authorization; confirm you qualify on the application",
+  "timezone": "America/New_York",
+  "daily_target": 30,
+  "daily_minimum": 25,
+  "min_fit": 80,
+  "min_good_fit": 70,
+  "min_matched_keywords": 6
+}

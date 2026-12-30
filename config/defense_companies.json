@@ -1,0 +1,11 @@
+{
+  "_note": "Defense and aerospace employers that (almost) always require US citizenship or a clearance. Postings from these are skipped. Match is by company name (case-insensitive, word match). Edit freely.",
+  "always_citizenship": [
+    "Lockheed Martin", "Northrop Grumman", "General Dynamics", "BAE Systems", "L3Harris", "Raytheon", "RTX",
+    "Huntington Ingalls", "Leidos", "SAIC", "Science Applications International", "CACI", "ManTech", "Peraton",
+    "Booz Allen Hamilton", "Anduril", "General Atomics", "Sierra Nevada Corporation", "Mercury Systems",
+    "Kratos Defense", "Elbit Systems of America", "MIT Lincoln Laboratory", "Johns Hopkins Applied Physics Laboratory",
+    "Sandia National Laboratories", "Los Alamos National Laboratory", "Lawrence Livermore National Laboratory",
+    "Draper", "MITRE"
+  ]
+}

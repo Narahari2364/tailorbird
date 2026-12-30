@@ -1,0 +1,281 @@
+{
+  "_format": {
+    "name": "Company display name",
+    "ats": "greenhouse | lever | ashby | workday",
+    "board": "Board slug (e.g. 'stripe'); for Workday 'tenant|wdN|site' from <tenant>.wdN.myworkdayjobs.com/<site>",
+    "notes": "Optional"
+  },
+  "companies": [
+    {
+      "name": "Stripe",
+      "ats": "greenhouse",
+      "board": "stripe"
+    },
+    {
+      "name": "Databricks",
+      "ats": "greenhouse",
+      "board": "databricks"
+    },
+    {
+      "name": "Robinhood",
+      "ats": "greenhouse",
+      "board": "robinhood"
+    },
+    {
+      "name": "Airbnb",
+      "ats": "greenhouse",
+      "board": "airbnb"
+    },
+    {
+      "name": "Figma",
+      "ats": "greenhouse",
+      "board": "figma"
+    },
+    {
+      "name": "Dropbox",
+      "ats": "greenhouse",
+      "board": "dropbox"
+    },
+    {
+      "name": "Pinterest",
+      "ats": "greenhouse",
+      "board": "pinterest"
+    },
+    {
+      "name": "Lyft",
+      "ats": "greenhouse",
+      "board": "lyft"
+    },
+    {
+      "name": "Coinbase",
+      "ats": "greenhouse",
+      "board": "coinbase"
+    },
+    {
+      "name": "Cloudflare",
+      "ats": "greenhouse",
+      "board": "cloudflare"
+    },
+    {
+      "name": "Datadog",
+      "ats": "greenhouse",
+      "board": "datadog"
+    },
+    {
+      "name": "MongoDB",
+      "ats": "greenhouse",
+      "board": "mongodb"
+    },
+    {
+      "name": "Twilio",
+      "ats": "greenhouse",
+      "board": "twilio"
+    },
+    {
+      "name": "Asana",
+      "ats": "greenhouse",
+      "board": "asana"
+    },
+    {
+      "name": "Roblox",
+      "ats": "greenhouse",
+      "board": "roblox"
+    },
+    {
+      "name": "Instacart",
+      "ats": "greenhouse",
+      "board": "instacart"
+    },
+    {
+      "name": "Duolingo",
+      "ats": "greenhouse",
+      "board": "duolingo"
+    },
+    {
+      "name": "Affirm",
+      "ats": "greenhouse",
+      "board": "affirm"
+    },
+    {
+      "name": "Samsara",
+      "ats": "greenhouse",
+      "board": "samsara"
+    },
+    {
+      "name": "Brex",
+      "ats": "greenhouse",
+      "board": "brex"
+    },
+    {
+      "name": "Scale AI",
+      "ats": "greenhouse",
+      "board": "scaleai"
+    },
+    {
+      "name": "Nuro",
+      "ats": "greenhouse",
+      "board": "nuro"
+    },
+    {
+      "name": "Waymo",
+      "ats": "greenhouse",
+      "board": "waymo"
+    },
+    {
+      "name": "Verkada",
+      "ats": "greenhouse",
+      "board": "verkada"
+    },
+    {
+      "name": "Block",
+      "ats": "greenhouse",
+      "board": "block"
+    },
+    {
+      "name": "DoorDash",
+      "ats": "greenhouse",
+      "board": "doordashusa"
+    },
+    {
+      "name": "Point72",
+      "ats": "greenhouse",
+      "board": "point72"
+    },
+    {
+      "name": "IMC Trading",
+      "ats": "greenhouse",
+      "board": "imc"
+    },
+    {
+      "name": "Jump Trading",
+      "ats": "greenhouse",
+      "board": "jumptrading"
+    },
+    {
+      "name": "Reddit",
+      "ats": "greenhouse",
+      "board": "reddit"
+    },
+    {
+      "name": "Gusto",
+      "ats": "greenhouse",
+      "board": "gusto"
+    },
+    {
+      "name": "Palantir",
+      "ats": "lever",
+      "board": "palantir"
+    },
+    {
+      "name": "Zoox",
+      "ats": "lever",
+      "board": "zoox"
+    },
+    {
+      "name": "Ramp",
+      "ats": "ashby",
+      "board": "ramp"
+    },
+    {
+      "name": "Notion",
+      "ats": "ashby",
+      "board": "notion"
+    },
+    {
+      "name": "Perplexity",
+      "ats": "ashby",
+      "board": "perplexity"
+    },
+    {
+      "name": "Modal",
+      "ats": "ashby",
+      "board": "modal"
+    },
+    {
+      "name": "Snowflake",
+      "ats": "ashby",
+      "board": "snowflake"
+    },
+    {
+      "name": "OpenAI",
+      "ats": "ashby",
+      "board": "openai"
+    },
+    {
+      "name": "Cohere",
+      "ats": "ashby",
+      "board": "cohere"
+    },
+    {
+      "name": "Anthropic",
+      "ats": "greenhouse",
+      "board": "anthropic"
+    },
+    {
+      "name": "Toast",
+      "ats": "greenhouse",
+      "board": "toast"
+    },
+    {
+      "name": "HubSpot",
+      "ats": "greenhouse",
+      "board": "hubspotjobs"
+    },
+    {
+      "name": "Klaviyo",
+      "ats": "greenhouse",
+      "board": "klaviyo"
+    },
+    {
+      "name": "NVIDIA",
+      "ats": "workday",
+      "board": "nvidia|wd5|NVIDIAExternalCareerSite"
+    },
+    {
+      "name": "Salesforce",
+      "ats": "workday",
+      "board": "salesforce|wd12|External_Career_Site"
+    },
+    {
+      "name": "Adobe",
+      "ats": "workday",
+      "board": "adobe|wd5|external_experienced"
+    },
+    {
+      "name": "Intel",
+      "ats": "workday",
+      "board": "intel|wd1|External"
+    },
+    {
+      "name": "Cisco",
+      "ats": "workday",
+      "board": "cisco|wd5|Cisco_Careers"
+    },
+    {
+      "name": "Workday",
+      "ats": "workday",
+      "board": "workday|wd5|Workday"
+    },
+    {
+      "name": "PayPal",
+      "ats": "workday",
+      "board": "paypal|wd1|jobs"
+    },
+    {
+      "name": "CrowdStrike",
+      "ats": "workday",
+      "board": "crowdstrike|wd5|crowdstrikecareers"
+    },
+    {
+      "name": "Snap",
+      "ats": "workday",
+      "board": "snapchat|wd1|snap"
+    },
+    {
+      "name": "DraftKings",
+      "ats": "workday",
+      "board": "draftkings|wd1|DraftKings"
+    }
+  ],
+  "_note": "Seed list of company job boards Tailorbird reads every run (public Greenhouse / Lever / Ashby / Workday job lists, read-only). Tech employers with regular intern programs that commonly sponsor visas; each posting still goes through the eligibility filters. Boards found in other sources are added automatically to data/companies_auto.json (not committed). Add or remove companies freely."
+}

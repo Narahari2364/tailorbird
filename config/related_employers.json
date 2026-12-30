@@ -1,0 +1,9 @@
+{
+  "_note": "Employers that are the same organization for duplicate detection. Each list is one group; names are matched after removing punctuation, case and suffixes like Inc or LLC. Add your own groups.",
+  "groups": [
+    ["Roche", "Genentech"],
+    ["Alphabet", "Google", "DeepMind"],
+    ["Meta", "Facebook"],
+    ["Amazon", "Amazon Web Services", "AWS"]
+  ]
+}
