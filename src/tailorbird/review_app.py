@@ -339,7 +339,7 @@ def match_card(r, full: bool = False) -> str:
             f'<div class="meta">True gaps: {e(", ".join(_gaps(r)) or "none")}</div>'
             + "".join(f'<span class="pill warn">{e(x)}</span>' for x in notes)
             + '<div class="btns">'
-            + (f'<a class="btn" href="{pdf}" download="{Path(r['resume_path']).name}">Download resume</a>' if pdf else "")
+            + (f'<a class="btn" href="{pdf}" download="{Path(r["resume_path"]).name}">Download resume</a>' if pdf else "")
             + f'<a class="btn secondary" href="{e(r["url"])}" target="_blank" rel="noreferrer">Job link</a></div>'
             + f'<div class="btns"><form method="post" action="/job/{r["id"]}/applied"><button class="secondary">'
               f'Mark as applied</button></form><form method="post" action="/job/{r["id"]}/not-interested">'
@@ -368,7 +368,7 @@ def simple_card(r) -> str:
             f'<a class="title" href="/job/{r["id"]}">{e(r["company"])}: {e(r["title"])}</a>'
             + posted_html(r) + '<div class="btns">'
             + f'<a class="btn secondary" href="{e(r["url"])}" target="_blank" rel="noreferrer">Job posting</a>'
-            + (f'<a class="btn" href="{pdf}" download="{Path(r['resume_path']).name}">Download resume</a>' if pdf else "")
+            + (f'<a class="btn" href="{pdf}" download="{Path(r["resume_path"]).name}">Download resume</a>' if pdf else "")
             + f'<form method="post" action="/job/{r["id"]}/applied"><button class="secondary">Mark as applied'
               f'</button></form>' + drop_form(r) + '</div></div>')
 
