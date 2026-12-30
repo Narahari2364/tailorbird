@@ -17,6 +17,7 @@ import sys
 from datetime import datetime
 
 from tailorbird.db import init_db
+from tailorbird import targets
 
 DONE_STATUSES = ("applied",)                  # tailoring must never touch these
 RETAILOR_FLAG = "Needs a fresh tailor (built under older rules)"
@@ -34,7 +35,7 @@ def mark_skipped(conn: sqlite3.Connection, job_id: int, note: str) -> None:
     if _job_status(conn, job_id) in DONE_STATUSES:
         raise ValueError(f"Job {job_id} is already marked as applied; not skipping it")
     conn.execute("UPDATE jobs SET status = 'skipped', skip_reason = ?, skipped_at = ? WHERE id = ?",
-                 (f"Owner: {note}", datetime.now().isoformat(timespec="seconds"), job_id))
+                 (f"Owner: {note}", targets.now().isoformat(timespec="seconds"), job_id))
     conn.commit()
 
 
@@ -62,7 +63,7 @@ def mark_applied(conn: sqlite3.Connection, job_id: int, note: str) -> None:
         raise ValueError(f"No job with id {job_id}")
     if job[1] == "skipped":
         raise ValueError(f"Job {job_id} was skipped; not marking it applied")
-    now = datetime.now().isoformat(timespec="seconds")
+    now = targets.now().isoformat(timespec="seconds")
     row = conn.execute("SELECT notes FROM applications WHERE job_id = ?", (job_id,)).fetchone()
     notes = {}
     if row and row[0]:

@@ -7,6 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 from tailorbird.config import DATA_DIR
+from tailorbird import targets
 
 DEFAULT_DB_PATH = DATA_DIR / "tailorbird.db"
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
@@ -28,7 +29,7 @@ def backup_db(reason: str, db_path: Path | str = DEFAULT_DB_PATH, keep: int = KE
         return None
     out_dir = backup_dir(db_path)
     out_dir.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+    stamp = targets.now().strftime("%Y%m%d-%H%M%S-%f")
     out = out_dir / f"{db_path.stem}_{stamp}_{re.sub(r'[^a-z0-9]+', '-', reason.lower()).strip('-')}.db"
     src, dst = sqlite3.connect(db_path), sqlite3.connect(out)
     try:

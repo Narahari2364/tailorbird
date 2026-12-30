@@ -145,7 +145,7 @@ def test_home_groups_by_day_with_summary_and_history_page(client):
         assert body.index("Thursday, Dec 24, 2026: 1 new role") < body.index("Wednesday, Dec 23, 2026: 1 new role")
         assert "Thursday, Dec 24, 2026: 1 applied" in body
         tc.post("/job/3/not-interested")
-        rows = {r["day"]: r for r in review_app.history(init_db(db), today=date.today())}
+        rows = {r["day"]: r for r in review_app.history(init_db(db), today=review_app.targets.today())}
         assert sum(r["not_interested"] for r in rows.values()) == 1
         h = tc.get("/history").text
         assert "Last 30 days" in h and "Not interested" in h and "New roles" in h
@@ -207,7 +207,7 @@ def test_today_count_and_good_matches_below_strong(client):
     tc, db = client
     login(tc)
     c = init_db(db)
-    now = datetime.now().isoformat(timespec="seconds")
+    now = review_app.targets.now().isoformat(timespec="seconds")
     c.execute("UPDATE applications SET resume_path = 'resumes/x.pdf', notes = ? WHERE job_id IN (2, 3)",
               (json.dumps({"tailored_at": now}),))
     c.execute("UPDATE jobs SET match_tier = 'good' WHERE id = 3")

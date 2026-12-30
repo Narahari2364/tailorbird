@@ -46,6 +46,7 @@ from tailorbird.config import DATA_DIR, PROJECT_ROOT, REPORTS_DIR, SKILLS_PATH, 
 from tailorbird.db import init_db
 from tailorbird.keywords import KeywordMatcher
 from tailorbird.pipeline import ranked
+from tailorbird import targets
 
 log = logging.getLogger(__name__)
 
@@ -742,13 +743,13 @@ def build(conn: sqlite3.Connection, job_id: int, facts: facts_mod.Facts, matcher
              "size": {"experience_bullets": size[0], "projects": size[1]},
              "bottom_gap_pt": rendered.check.bottom_gap_pt, "full_page": rendered.check.full_page,
              "layout": rendered.layout, "coverage": cov, "review": str(review),
-             "tailored_at": datetime.now().isoformat(timespec="seconds")}
+             "tailored_at": targets.now().isoformat(timespec="seconds")}
     if keep_tailored_at:          # a rebuild is the same resume made again: it keeps the day it was first made
         old = conn.execute("SELECT notes FROM applications WHERE job_id = ?", (job_id,)).fetchone()
         first = json.loads(old[0]).get("tailored_at") if old and old[0] else None
         if first:
             notes["tailored_at"] = first
-            notes["rebuilt_at"] = datetime.now().isoformat(timespec="seconds")
+            notes["rebuilt_at"] = targets.now().isoformat(timespec="seconds")
     conn.execute(
         "INSERT INTO applications (job_id, resume_path, status, notes) VALUES (?, ?, 'tailored', ?) "
         "ON CONFLICT(job_id) DO UPDATE SET resume_path = excluded.resume_path, notes = excluded.notes "
@@ -858,7 +859,7 @@ def run_top(conn: sqlite3.Connection, n: int, facts: facts_mod.Facts, matcher: K
             log.error("Job %s failed: %s", job["id"], e)
         rows.append(row)
 
-    lines = [f"# Tailoring run: {date.today().isoformat()}", "",
+    lines = [f"# Tailoring run: {targets.today().isoformat()}", "",
              "| # | Company | Role | Term | Deadline | Match | True gaps | Converter | Page fill | File | Problem |",
              "|---:|---|---|---|---|---:|---|---|---|---|---|"]
     cell = lambda t: str(t).replace("|", "/").replace("\n", " ")
@@ -869,12 +870,12 @@ def run_top(conn: sqlite3.Connection, n: int, facts: facts_mod.Facts, matcher: K
     waiting = [r["id"] for r in rows if r["error"].startswith("WAITING")]
     if waiting:
         USAGE_PAUSE_FILE.parent.mkdir(parents=True, exist_ok=True)
-        USAGE_PAUSE_FILE.write_text(json.dumps({"at": datetime.now().isoformat(timespec="seconds"),
+        USAGE_PAUSE_FILE.write_text(json.dumps({"at": targets.now().isoformat(timespec="seconds"),
                                                 "waiting": waiting}, indent=1) + "\n")
     elif job_ids is not None or n:
         USAGE_PAUSE_FILE.unlink(missing_ok=True)
     reports_dir.mkdir(parents=True, exist_ok=True)
-    report = reports_dir / f"tailor_{date.today().isoformat()}.md"
+    report = reports_dir / f"tailor_{targets.today().isoformat()}.md"
     report.write_text("\n".join(lines) + "\n")
     return rows, report
 

@@ -121,7 +121,7 @@ def auto_add(conn: sqlite3.Connection) -> int:
         if b and (b[0], b[1].lower()) not in have:
             have.add((b[0], b[1].lower()))
             auto.append({"name": company, "ats": b[0], "board": b[1], "added_from": source,
-                         "added": datetime.now().date().isoformat()})
+                         "added": targets.today().isoformat()})
             added += 1
     if added:
         AUTO_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -186,11 +186,11 @@ def _workday_posted(text: str | None) -> str | None:
     from datetime import date, timedelta
     t = (text or "").lower()
     if "today" in t:
-        return date.today().isoformat()
+        return targets.today().isoformat()
     if "yesterday" in t:
-        return (date.today() - timedelta(days=1)).isoformat()
+        return (targets.today() - timedelta(days=1)).isoformat()
     m = re.search(r"(\d+)\+?\s+days?", t)
-    return (date.today() - timedelta(days=int(m.group(1)))).isoformat() if m else None
+    return (targets.today() - timedelta(days=int(m.group(1)))).isoformat() if m else None
 
 
 def workday_in_us(location: str | None, path: str) -> bool:

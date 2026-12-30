@@ -183,7 +183,7 @@ def _neg_date(d) -> str:
 def ranked(conn: sqlite3.Connection, limit: int | None = None, today: str | None = None) -> list[sqlite3.Row]:
     """Open (status 'new') jobs in priority order (see rank_key). Jobs whose deadline has passed are left out."""
     from datetime import date
-    today = today or date.today().isoformat()
+    today = today or targets.today().isoformat()
     rows = conn.execute("SELECT * FROM jobs WHERE status = 'new' AND (deadline IS NULL OR deadline = '' "
                         "OR deadline >= ?)", (today,)).fetchall()
     rows = sorted(rows, key=rank_key)

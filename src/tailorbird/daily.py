@@ -43,6 +43,7 @@ import traceback
 from datetime import date, datetime
 from pathlib import Path
 
+from tailorbird import targets
 from tailorbird import notify
 from tailorbird.config import DATA_DIR, LOGS_DIR, PROJECT_ROOT, REPORTS_DIR, setup_logging
 
@@ -97,7 +98,7 @@ def _python() -> str:
 class Run:
     def __init__(self):
         self.steps: list[dict] = []
-        self.started = datetime.now()
+        self.started = targets.now()
 
     def step(self, name: str, fn, *args, **kw):
         t0 = time.time()
@@ -123,7 +124,7 @@ class Run:
 def _ok_or_raise(fn, *args, **kw):
     rc = fn(*args, **kw)
     if rc not in (0, None):
-        raise RuntimeError(f"a source failed (see reports/{date.today().isoformat()}.md)")
+        raise RuntimeError(f"a source failed (see reports/{targets.today().isoformat()}.md)")
     return rc
 
 
@@ -136,7 +137,7 @@ def _subprocess(args: list[str]) -> None:
 # --------------------------------------------------------------------------- today's state
 
 def _today() -> str:
-    return date.today().isoformat()
+    return targets.today().isoformat()
 
 
 def runs_today() -> list[dict]:
@@ -167,7 +168,7 @@ def _set_day_flag(key: str) -> None:
     data = json.loads(RUNS_FILE.read_text()) if RUNS_FILE.exists() else {}
     if data.get("date") != _today():
         data = {"date": _today(), "runs": []}
-    data[key] = datetime.now().isoformat(timespec="seconds")
+    data[key] = targets.now().isoformat(timespec="seconds")
     RUNS_FILE.write_text(json.dumps(data, indent=1))
 
 
@@ -193,7 +194,7 @@ def usage_pause() -> dict | None:
         return None
     data = json.loads(USAGE_PAUSE_FILE.read_text())
     at = datetime.fromisoformat(data["at"])
-    data["refilled"] = (datetime.now() - at).total_seconds() >= USAGE_REFILL_HOURS * 3600
+    data["refilled"] = (targets.now() - at).total_seconds() >= USAGE_REFILL_HOURS * 3600
     return data
 
 
@@ -270,7 +271,7 @@ def run_daily(now: datetime | None = None) -> int:
     from tailorbird import discover, matches, reprocess, targets
     from tailorbird.db import backup_db, init_db
     from tailorbird.keywords import KeywordMatcher
-    now = now or datetime.now()
+    now = now or targets.now()
     lock = _acquire_lock(wait_seconds=180)
     if lock is None:
         print("Another daily run is still going; not starting a second one.")
@@ -315,7 +316,7 @@ def run_daily(now: datetime | None = None) -> int:
             run.skip("tailor", "no new matches to tailor")
     conn = init_db()
     rc = finish(conn, run, since, queue, mode=mode)
-    record_run({"mode": mode, "started": since, "finished": datetime.now().isoformat(timespec="seconds"),
+    record_run({"mode": mode, "started": since, "finished": targets.now().isoformat(timespec="seconds"),
                 "tailored": len(new_matches(conn, since)), "ready_after": ready_today(conn),
                 "failed": [x["step"] for x in run.steps if not x["ok"]]})
     end_of_day(now)
@@ -337,7 +338,7 @@ def dry_run(now: datetime | None = None) -> None:
     from tailorbird import matches
     from tailorbird.db import init_db
     from tailorbird.sources import boards
-    now = now or datetime.now()
+    now = now or targets.now()
     conn = init_db()
     ready, made = ready_today(conn), tailored_today(conn)
     mode, why = decide(now, runs_today(), ready)
@@ -389,9 +390,9 @@ def finish(conn, run: Run, since: str, queue: list[int] | None = None, mode: str
     if failed:
         notify.push("Tailorbird daily run had problems",
                     "; ".join(f"{s['step']}: {s['error'][:120]}" for s in failed), priority="high", tags="warning")
-    today = date.today().isoformat()
+    today = targets.today().isoformat()
     not_done = len(queue or []) - n
-    lines = [f"Tailorbird {'daily summary' if mode == 'morning' else 'rerun'}, {today} {datetime.now():%H:%M}",
+    lines = [f"Tailorbird {'daily summary' if mode == 'morning' else 'rerun'}, {today} {targets.now():%H:%M}",
              f"Today: {ready} of {matches.DAILY_TAILOR} ready.", "",
              f"New matched roles with tailored resumes ({n}):"] + \
             [f"  - {r['company']}: {r['title']} ({r['source']})" for r in fresh] + (["  (none)"] if not fresh else []) + \
@@ -407,7 +408,7 @@ def finish(conn, run: Run, since: str, queue: list[int] | None = None, mode: str
     if mode == "morning":
         notify.email(f"Tailorbird: {n} new matched role{'s' if n != 1 else ''} ({today})", body)
     STATE_FILE.write_text(json.dumps({"started": run.started.isoformat(timespec="seconds"),
-                                      "finished": datetime.now().isoformat(timespec="seconds"),
+                                      "finished": targets.now().isoformat(timespec="seconds"),
                                       "steps": run.steps}, indent=1))
     print(body)
     return 1 if failed else 0
@@ -534,7 +535,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "run":
         return run_daily()
     if args.cmd == "dry-run":
-        now = datetime.now()
+        now = targets.now()
         if args.time:
             h, m = (int(x) for x in args.time.split(":"))
             now = now.replace(hour=h, minute=m)
@@ -544,7 +545,7 @@ def main(argv: list[str] | None = None) -> int:
         status()
     elif args.cmd == "pause":
         DATA_DIR.mkdir(exist_ok=True)
-        PAUSE_FILE.write_text(f"paused {datetime.now().isoformat(timespec='seconds')}\n")
+        PAUSE_FILE.write_text(f"paused {targets.now().isoformat(timespec='seconds')}\n")
         print("Daily runs paused. Resume with: python -m tailorbird.daily resume")
     elif args.cmd == "resume":
         PAUSE_FILE.unlink(missing_ok=True)
@@ -554,7 +555,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "unschedule":
         unschedule()
     elif args.cmd == "test-notify":
-        p = notify.push("Tailorbird test", f"Notifications work ({datetime.now():%H:%M}).", tags="tada")
+        p = notify.push("Tailorbird test", f"Notifications work ({targets.now():%H:%M}).", tags="tada")
         m = notify.email("Tailorbird test email", "If you can read this, the daily summary email works.\n")
         print(f"push sent: {p}; email sent: {m}")
     return 0

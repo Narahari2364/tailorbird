@@ -273,6 +273,7 @@ def test_word_not_killed_if_it_was_already_open(monkeypatch, tmp_path):
     calls = []
     monkeypatch.setattr(pdf, "WORD_SANDBOX", tmp_path / "sandbox")
     monkeypatch.setattr(pdf, "_word_running", lambda: True)
+    monkeypatch.setattr(pdf, "_can_use_word", lambda: True)          # the Word path, even on a CI runner
 
     def fake_run(cmd, **kw):
         calls.append(cmd[0])
@@ -346,8 +347,15 @@ def test_rewrite_flags_after_three_tries(job, f, m):
     assert not res.ok and res.tries == 3 and len(calls) == 3 and res.failed
 
 
-def test_auto_flags_job_and_builds_nothing(job, f, m, tmp_path):
+def test_auto_flags_job_and_builds_nothing(job, f, m, tmp_path, monkeypatch):
     conn, row = job
+    def fake_render(content, workdir, stem):                     # no Word or LibreOffice needed
+        out = workdir / f"{stem}.pdf"
+        out.write_bytes(b"%PDF")
+        workdir.joinpath(f"{stem}.docx").write_bytes(b"docx")
+        return tailor.Rendered(out, workdir / f"{stem}.docx", "word", pdf.PageCheck(1, 8.0), {}, 1)
+    monkeypatch.setattr(tailor, "render_filled", fake_render)
+    monkeypatch.setattr(tailor, "measure", lambda content, workdir, stem: pdf.PageCheck(1, 40.0))
     fake = lambda prompt: _reply({}, summary="")                 # never returns bullets
     with pytest.raises(tailor.TailorFlagged):
         tailor.auto(conn, row["id"], f, m, call=fake, out_dir=tmp_path / "resumes", tailor_dir=tmp_path / "t")

@@ -101,3 +101,15 @@ def sources() -> dict:
     p = CONFIG_DIR / "sources.json"
     data = {k: v for k, v in json.loads(p.read_text()).items() if not k.startswith("_")} if p.exists() else {}
     return {**SOURCE_DEFAULTS, **data}
+
+
+def now():
+    """The current time in your configured time zone (naive, so it reads like a local timestamp).
+    Every timestamp Tailorbird writes uses this, so days line up with the review app on any computer."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo(load()["timezone"])).replace(tzinfo=None)
+
+
+def today():
+    return now().date()

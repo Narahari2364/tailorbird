@@ -19,7 +19,7 @@ RUNS_DIR = DATA_DIR / "runs"
 
 def save_run(results: list[SourceResult], today: date | None = None, runs_dir: Path = RUNS_DIR) -> Path:
     """Remember per-source counts so the daily report can be regenerated later (python -m tailorbird.reprocess)."""
-    today = today or date.today()
+    today = today or targets.today()
     runs_dir.mkdir(parents=True, exist_ok=True)
     path = runs_dir / f"{today.isoformat()}.json"
     existing = json.loads(path.read_text()) if path.exists() else []
@@ -34,7 +34,7 @@ def load_runs(today: date | None = None, runs_dir: Path = RUNS_DIR) -> list[Sour
 
     Every run pages through the same listing, so adding runs up would double-count "Looked at".
     """
-    today = today or date.today()
+    today = today or targets.today()
     path = runs_dir / f"{today.isoformat()}.json"
     runs: dict[str, list[dict]] = {}
     for r in json.loads(path.read_text()) if path.exists() else []:
@@ -94,7 +94,7 @@ def _job_table(rows, start: int = 1) -> list[str]:
 
 def write_daily(conn: sqlite3.Connection, results: list[SourceResult], new_rows: list[dict],
                 reports_dir: Path = REPORTS_DIR, today: date | None = None) -> Path:
-    today = today or date.today()
+    today = today or targets.today()
     reports_dir.mkdir(parents=True, exist_ok=True)
     path = reports_dir / f"{today.isoformat()}.md"
 
@@ -185,7 +185,7 @@ def write_learn_queue(conn: sqlite3.Connection, reports_dir: Path = REPORTS_DIR,
     lines = ["# Learn queue", "",
              f"True gaps (not in can_defend or learning) that appear in {min_count}+ open postings.",
              "These never go on the resume. Learn them first, then move them into profile/skills.json.",
-             f"Updated {date.today().isoformat()}.", "", "| Keyword | Postings |", "|---|---:|"]
+             f"Updated {targets.today().isoformat()}.", "", "| Keyword | Postings |", "|---|---:|"]
     lines += [f"| {k} | {n} |" for k, n in top] or ["| (none yet) | |"]
     path.write_text("\n".join(lines) + "\n")
     return path, top

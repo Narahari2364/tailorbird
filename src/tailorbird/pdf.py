@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import logging
 import shutil
+import sys
 import subprocess
 import time
 from dataclasses import dataclass
@@ -35,6 +36,10 @@ class ConversionError(RuntimeError):
     pass
 
 
+def _can_use_word() -> bool:
+    return sys.platform == "darwin" and shutil.which("osascript") is not None
+
+
 def _word_running() -> bool:
     return subprocess.run(["pgrep", "-x", WORD_APP], capture_output=True).returncode == 0
 
@@ -44,6 +49,8 @@ def _as(s: str) -> str:
 
 
 def word_to_pdf(docx: Path, pdf: Path, timeout: int = WORD_TIMEOUT) -> None:
+    if not _can_use_word():
+        raise ConversionError("Microsoft Word conversion needs macOS")
     WORD_SANDBOX.mkdir(parents=True, exist_ok=True)
     src = WORD_SANDBOX / docx.name
     out = WORD_SANDBOX / pdf.name

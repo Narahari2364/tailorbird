@@ -13,6 +13,7 @@ from pathlib import Path
 
 from tailorbird.config import DATA_DIR, PROJECT_ROOT
 from tailorbird.db import init_db
+from tailorbird import targets
 
 DEMO_JSON = PROJECT_ROOT / "demo" / "jobs.json"
 DEMO_DIR = DATA_DIR / "demo"
@@ -39,7 +40,7 @@ def _pdf(text: str) -> bytes:
 
 
 def build(today: date | None = None) -> Path:
-    today = today or date.today()
+    today = today or targets.today()
     DEMO_DIR.mkdir(parents=True, exist_ok=True)
     (DEMO_DIR / "resumes").mkdir(exist_ok=True)
     db = DEMO_DIR / "demo.db"

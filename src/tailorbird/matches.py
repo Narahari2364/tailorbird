@@ -60,7 +60,7 @@ def problems(row, today: str | None = None, tier: str | None = None) -> list[str
 
     strong (default): fit 80+, eligibility eligible or review.
     good: fit 70+ (the fill-up tier below strong), eligibility must be clean ('eligible')."""
-    today = today or date.today().isoformat()
+    today = today or targets.today().isoformat()
     tier = tier or tier_of(row)
     p = []
     if row["deadline"] and row["deadline"] < today:
